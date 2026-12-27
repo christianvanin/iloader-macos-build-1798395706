@@ -25,7 +25,10 @@ jobs:
           node-version: "22"
 
       - name: Install frontend dependencies
-        run: npm install --no-audit --no-fund
+        run: |
+          rm -f package-lock.json
+          npm install --no-audit --no-fund --include=optional
+          npm install --no-save lightningcss-darwin-arm64
 
       - name: Verify bundled SideStore IPA exists
         run: |
